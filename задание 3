@@ -1,0 +1,98 @@
+def create_sorted_file_from_input(filename):
+    """Создаёт файл с числами, введёнными пользователем"""
+    print(f"\n--- Ввод данных для файла {filename} ---")
+    n = int(input("Сколько чисел хотите ввести? "))
+    
+    numbers = []
+    for i in range(n):
+        num = int(input(f"Введите число {i+1}: "))
+        numbers.append(num)
+    
+    
+    numbers.sort()
+    
+    
+    with open(filename, 'w', encoding='utf-8') as f:
+        for num in numbers:
+            f.write(str(num) + '\n')
+    
+    print(f"Файл {filename} создан с {n} элементами (отсортирован)")
+    print(f"Числа: {numbers}")
+    return numbers
+
+def merge_sorted_files(file1, file2, output_file):
+    """Сливает два отсортированных файла в один"""
+    print(f"\n--- Слияние файлов: {file1} и {file2} ---")
+    
+    with open(file1, 'r', encoding='utf-8') as f1, \
+         open(file2, 'r', encoding='utf-8') as f2, \
+         open(output_file, 'w', encoding='utf-8') as out:
+        
+        line1 = f1.readline()
+        line2 = f2.readline()
+        
+        count = 0
+        
+        while line1 and line2:
+            num1 = int(line1.strip())
+            num2 = int(line2.strip())
+            
+            if num1 <= num2:
+                out.write(str(num1) + '\n')
+                line1 = f1.readline()
+            else:
+                out.write(str(num2) + '\n')
+                line2 = f2.readline()
+            
+            count += 1
+        
+        while line1:
+            out.write(line1)
+            line1 = f1.readline()
+            count += 1
+        
+        while line2:
+            out.write(line2)
+            line2 = f2.readline()
+            count += 1
+    
+    print(f"Записано: {count} элементов в {output_file}")
+    return count
+
+def verify_sorted(filename):
+    """Проверяет, отсортирован ли файл"""
+    print(f"\n--- Проверка файла {filename} ---")
+    with open(filename, 'r', encoding='utf-8') as f:
+        prev = None
+        count = 0
+        numbers = []
+        for line in f:
+            num = int(line.strip())
+            numbers.append(num)
+            if prev is not None and num < prev:
+                print(f"ОШИБКА: не отсортировано на позиции {count}")
+                return False
+            prev = num
+            count += 1
+    print(f"Файл отсортирован корректно ({count} элементов)")
+    print(f"Результат: {numbers}")
+    return True
+
+
+
+print("=" * 60)
+print("Внешняя сортировка: слияние двух файлов")
+print("=" * 60)
+
+
+create_sorted_file_from_input('file1.txt')
+create_sorted_file_from_input('file2.txt')
+
+total = merge_sorted_files('file1.txt', 'file2.txt', 'merged.txt')
+
+
+verify_sorted('merged.txt')
+
+print("\n" + "=" * 60)
+print("Готово!")
+print("=" * 60)
