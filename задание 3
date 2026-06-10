@@ -1,5 +1,4 @@
 def create_sorted_file_from_input(filename):
-    """Создаёт файл с числами, введёнными пользователем"""
     print(f"\n--- Ввод данных для файла {filename} ---")
     n = int(input("Сколько чисел хотите ввести? "))
     
@@ -21,7 +20,6 @@ def create_sorted_file_from_input(filename):
     return numbers
 
 def merge_sorted_files(file1, file2, output_file):
-    """Сливает два отсортированных файла в один"""
     print(f"\n--- Слияние файлов: {file1} и {file2} ---")
     
     with open(file1, 'r', encoding='utf-8') as f1, \
@@ -60,7 +58,6 @@ def merge_sorted_files(file1, file2, output_file):
     return count
 
 def verify_sorted(filename):
-    """Проверяет, отсортирован ли файл"""
     print(f"\n--- Проверка файла {filename} ---")
     with open(filename, 'r', encoding='utf-8') as f:
         prev = None
